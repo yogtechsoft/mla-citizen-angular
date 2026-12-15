@@ -1,0 +1,16 @@
+<section class="page">
+  <span class="eyebrow">CITIZEN ACCOUNT</span>
+  <h1>माझी निवेदने</h1>
+  <p class="muted">आपल्या सर्व निवेदनांची सद्यस्थिती.</p>
+  <div *ngIf="!items.length" class="empty panel">अद्याप कोणतेही निवेदन दाखल केलेले नाही.</div>
+  <a class="application-card panel" *ngFor="let a of items" [routerLink]="['/application',a.applicationNumber]">
+    <div class="app-row">
+      <b>{{a.applicationNumber}}</b>
+      <span class="status" [ngClass]="statusClass(a.status)">{{label(a.status)}}</span>
+    </div>
+    <h3>{{a.ward}} · {{a.constituency}}</h3>
+    <p>{{a.queryText}}</p>
+    <small>{{a.submittedAt | date:'dd MMM yyyy, h:mm a'}}</small>
+    <i>›</i>
+  </a>
+</section>

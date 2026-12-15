@@ -1,0 +1,25 @@
+<section class="auth-page">
+  <div class="auth-brand">
+    <div class="seal">जन</div>
+    <h1>नागरिक नोंदणी</h1>
+    <p>जनसेवेसाठी आपले खाते तयार करा</p>
+  </div>
+  <div class="panel auth-panel">
+    <h2>नवीन खाते</h2>
+    <form (ngSubmit)="submit()">
+      <div class="two">
+        <div><label>पहिले नाव</label><input name="first" [(ngModel)]="form.firstName" required></div>
+        <div><label>आडनाव</label><input name="last" [(ngModel)]="form.lastName" required></div>
+      </div>
+      <label>मोबाईल नंबर</label>
+      <input name="mobile" [(ngModel)]="form.mobile" maxlength="10" inputmode="numeric" required>
+      <label>ई-मेल (ऐच्छिक)</label>
+      <input name="email" [(ngModel)]="form.email" type="email">
+      <label>पासवर्ड (किमान 8 अक्षरे)</label>
+      <input name="password" [(ngModel)]="form.password" type="password" minlength="8" required>
+      <p class="error" *ngIf="error">{{error}}</p>
+      <button class="primary full" [disabled]="busy">{{busy?'नोंदणी सुरू आहे...':'नोंदणी करा'}}</button>
+    </form>
+    <p class="center muted">आधीच खाते आहे? <a routerLink="/login">लॉगिन</a></p>
+  </div>
+</section>

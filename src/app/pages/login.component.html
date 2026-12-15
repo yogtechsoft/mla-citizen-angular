@@ -1,0 +1,21 @@
+<section class="auth-page">
+  <div class="auth-brand">
+    <div class="seal">जन</div>
+    <h1>जनसेवा पोर्टल</h1>
+    <p>आपल्या मतदारसंघाची डिजिटल सेवा</p>
+  </div>
+  <div class="panel auth-panel">
+    <span class="eyebrow">WELCOME BACK</span>
+    <h2>लॉगिन करा</h2>
+    <p class="muted">आपल्या मोबाईल नंबरने पुढे जा.</p>
+    <form (ngSubmit)="submit()">
+      <label>मोबाईल नंबर</label>
+      <input name="mobile" [(ngModel)]="mobile" maxlength="10" inputmode="numeric" placeholder="10 अंकी मोबाईल नंबर" required>
+      <label>पासवर्ड</label>
+      <input name="password" [(ngModel)]="password" type="password" placeholder="पासवर्ड" required>
+      <p class="error" *ngIf="error">{{error}}</p>
+      <button class="primary full" [disabled]="busy">{{busy?'कृपया थांबा...':'लॉगिन करा'}}</button>
+    </form>
+    <p class="center muted">नवीन नागरिक? <a routerLink="/register">नोंदणी करा</a></p>
+  </div>
+</section>

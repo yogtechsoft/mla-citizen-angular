@@ -1,0 +1,14 @@
+<section class="page">
+  <span class="eyebrow">UPDATES</span>
+  <h1>संदेश आणि सूचना</h1>
+  <p class="muted">आपल्या निवेदनांवरील अधिकाऱ्यांचे अभिप्राय.</p>
+  <div class="panel message" *ngFor="let m of messages">
+    <div class="app-row">
+      <b>{{m.level}}</b>
+      <small>{{m.actionAt | date:'dd MMM yyyy'}}</small>
+    </div>
+    <p>{{m.remarks}}</p>
+    <small>{{m.applicationNumber}} · {{m.actorName}}</small>
+  </div>
+  <div class="empty panel" *ngIf="!messages.length">सध्या कोणतेही संदेश नाहीत.</div>
+</section>

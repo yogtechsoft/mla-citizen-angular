@@ -1,0 +1,14 @@
+<div class="app-shell">
+  <header class="topbar" *ngIf="auth.user">
+    <a routerLink="/home" class="brand"><span class="brand-mark">जन</span><span>जनसेवा पोर्टल<small>MLA Citizen Portal</small></span></a>
+    <button class="avatar" (click)="signOut()">{{auth.user.firstName.slice(0,1)}} ↗</button>
+  </header>
+  <main [class.with-nav]="auth.user"><router-outlet/></main>
+  <nav class="bottom-nav" *ngIf="auth.user">
+    <a routerLink="/home" routerLinkActive="active"><b>⌂</b><small>Home</small></a>
+    <a routerLink="/applications" routerLinkActive="active" *ngIf="auth.user.role==='ROLE_CITIZEN'"><b>▤</b><small>निवेदने</small></a>
+    <a routerLink="/new-application" routerLinkActive="active" *ngIf="auth.user.role==='ROLE_CITIZEN'"><b>＋</b><small>नवीन</small></a>
+    <a routerLink="/inbox" routerLinkActive="active" *ngIf="auth.user.role==='ROLE_CITIZEN'"><b>♧</b><small>Inbox</small></a>
+    <a routerLink="/officer" routerLinkActive="active" *ngIf="auth.user.role!=='ROLE_CITIZEN'"><b>▣</b><small>कामकाज</small></a>
+  </nav>
+</div>

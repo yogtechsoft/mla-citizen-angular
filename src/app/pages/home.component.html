@@ -1,0 +1,31 @@
+<section class="page">
+  <div class="welcome">
+    <div>
+      <span class="eyebrow">नमस्कार,</span>
+      <h1>{{auth.user?.firstName}} {{auth.user?.lastName}}</h1>
+      <p>आपल्या जनसेवा पोर्टलमध्ये स्वागत आहे.</p>
+    </div>
+    <div class="welcome-icon">✦</div>
+  </div>
+  <div class="section-head"><h2>आपला डॅशबोर्ड</h2><span class="live">● LIVE</span></div>
+  <div class="stats">
+    <div class="stat"><span>एकूण निवेदने</span><strong>{{data.total||0}}</strong><small>सर्व अर्ज</small></div>
+    <div class="stat"><span>प्रलंबित</span><strong>{{data.pending||0}}</strong><small>कार्यवाही सुरू</small></div>
+    <div class="stat"><span>मंजूर</span><strong>{{data.approved||0}}</strong><small>पूर्ण झाले</small></div>
+    <div class="stat"><span>नामंजूर</span><strong>{{data.rejected||0}}</strong><small>निर्णय झाला</small></div>
+  </div>
+  <div class="action-card" *ngIf="auth.user?.role==='ROLE_CITIZEN'">
+    <div>
+      <span class="eyebrow">ONLINE SERVICE</span>
+      <h2>नवीन निवेदन दाखल करा</h2>
+      <p>आपली समस्या किंवा मागणी थेट कार्यालयापर्यंत पोहोचवा.</p>
+      <a class="primary link-button" routerLink="/new-application">निवेदन दाखल करा <b>→</b></a>
+    </div>
+    <div class="action-icon">✉</div>
+  </div>
+  <div class="quick-links">
+    <a routerLink="/applications" *ngIf="auth.user?.role==='ROLE_CITIZEN'"><b>▤</b><span>माझी निवेदने<small>स्थिती आणि इतिहास पहा</small></span><i>›</i></a>
+    <a routerLink="/inbox" *ngIf="auth.user?.role==='ROLE_CITIZEN'"><b>♧</b><span>संदेश<small>अधिकाऱ्यांचे अभिप्राय</small></span><i>›</i></a>
+    <a routerLink="/officer" *ngIf="auth.user?.role!=='ROLE_CITIZEN'"><b>▣</b><span>प्रलंबित कामकाज<small>निवेदनांवर निर्णय घ्या</small></span><i>›</i></a>
+  </div>
+</section>

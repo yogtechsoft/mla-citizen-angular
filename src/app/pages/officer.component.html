@@ -1,0 +1,33 @@
+<section class="page">
+  <span class="eyebrow">OFFICIAL WORKSPACE</span>
+  <h1>अधिकारी डॅशबोर्ड</h1>
+  <p class="muted">{{auth.user?.role==='ROLE_WARD_OFFICER'?'प्रभाग अधिकारी':auth.user?.role==='ROLE_SENIOR_OFFICER'?'वरिष्ठ अधिकारी':'MLA प्रशासक'}} · {{auth.user?.assignedWard||'सर्व प्रभाग'}}</p>
+  <div class="stats">
+    <div class="stat"><span>एकूण</span><strong>{{stats.total||0}}</strong></div>
+    <div class="stat"><span>प्रलंबित</span><strong>{{stats.pending||0}}</strong></div>
+    <div class="stat"><span>मंजूर</span><strong>{{stats.approved||0}}</strong></div>
+    <div class="stat"><span>नामंजूर</span><strong>{{stats.rejected||0}}</strong></div>
+  </div>
+  <h2 class="subheading">कार्यवाहीसाठी प्रलंबित निवेदने</h2>
+  <div class="panel officer-card" *ngFor="let a of items">
+    <div class="app-row"><b>{{a.applicationNumber}}</b><span class="status pending">{{a.status}}</span></div>
+    <h3>{{a.firstName}} {{a.lastName}} · {{a.ward}}</h3>
+    <p>{{a.queryText}}</p>
+    <small>{{a.mobile}} · {{a.submittedAt | date:'dd MMM yyyy'}}</small>
+    <div class="decision">
+      <textarea [(ngModel)]="remarks[a.applicationNumber]" placeholder="निर्णयाचे कारण / Remarks (किमान 3 अक्षरे)"></textarea>
+      <div class="two">
+        <button class="primary" (click)="decide(a,'APPROVED')">मंजूर करा</button>
+        <button class="danger" (click)="decide(a,'REJECTED')">नामंजूर करा</button>
+      </div>
+    </div>
+  </div>
+  <div class="empty panel" *ngIf="!items.length">सध्या कोणतेही प्रलंबित निवेदन नाही.</div>
+  <p class="success" *ngIf="notice">{{notice}}</p>
+  <p class="error" *ngIf="error">{{error}}</p>
+  <div *ngIf="auth.user?.role==='ROLE_MLA_ADMIN'">
+    <h2 class="subheading">सर्व निवेदने</h2>
+    <button class="outline full" (click)="loadAll()">सर्व अर्ज पहा</button>
+    <div class="panel mini" *ngFor="let a of allItems">{{a.applicationNumber}} · {{a.status}} · {{a.ward}}</div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+<section class="page">
+  <a class="back" (click)="router.navigate(['/home'])">← मागे जा</a>
+  <span class="eyebrow">CITIZEN SERVICES</span>
+  <h1>नवीन निवेदन</h1>
+  <p class="muted">खालील माहिती भरून आपले निवेदन सादर करा.</p>
+  <div class="panel form-panel">
+    <form (ngSubmit)="submit()">
+      <label>पहिले नाव</label>
+      <input name="firstName" [(ngModel)]="form.firstName" required>
+      <label>आडनाव</label>
+      <input name="lastName" [(ngModel)]="form.lastName" required>
+      <label>प्रभाग / वार्ड</label>
+      <input name="ward" [(ngModel)]="form.ward" placeholder="उदा. प्रभाग क्रमांक १" required>
+      <label>मतदारसंघ</label>
+      <input name="constituency" [(ngModel)]="form.constituency" required>
+      <label>आपले निवेदन / समस्या</label>
+      <textarea name="queryText" [(ngModel)]="form.queryText" rows="5" minlength="10" placeholder="आपली समस्या सविस्तर लिहा..." required></textarea>
+      <p class="error" *ngIf="error">{{error}}</p>
+      <p class="success" *ngIf="success">{{success}}</p>
+      <button class="primary full" [disabled]="busy">{{busy?'सादर होत आहे...':'निवेदन सादर करा →'}}</button>
+    </form>
+  </div>
+</section>

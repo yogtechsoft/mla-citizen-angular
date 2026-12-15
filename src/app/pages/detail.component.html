@@ -1,0 +1,27 @@
+<section class="page" *ngIf="app">
+  <span class="eyebrow">APPLICATION DETAILS</span>
+  <h1>निवेदन तपशील</h1>
+  <div class="panel detail-panel">
+    <div class="app-row"><span class="muted">अर्ज क्रमांक</span><b>{{app.applicationNumber}}</b></div>
+    <h2>{{label(app.status)}}</h2>
+    <div class="progress-track"><div [style.width.%]="progress(app.status)"></div></div>
+    <div class="detail-grid">
+      <div><small>नाव</small><b>{{app.firstName}} {{app.lastName}}</b></div>
+      <div><small>प्रभाग</small><b>{{app.ward}}</b></div>
+      <div><small>मतदारसंघ</small><b>{{app.constituency}}</b></div>
+      <div><small>मोबाईल</small><b>{{app.mobile}}</b></div>
+    </div>
+    <hr>
+    <small>निवेदन</small>
+    <p>{{app.queryText}}</p>
+    <button class="outline full" (click)="download()">PDF पावती डाउनलोड करा ↓</button>
+  </div>
+  <h2 class="subheading">कार्यवाहीचा इतिहास</h2>
+  <div class="timeline">
+    <div class="timeline-item" *ngFor="let h of history">
+      <b>{{h.level}} · {{h.action==='APPROVED'?'मंजूर':'नामंजूर'}}</b>
+      <p>{{h.remarks}}</p>
+      <small>{{h.actorName}} · {{h.actionAt | date:'dd MMM yyyy, h:mm a'}}</small>
+    </div>
+  </div>
+</section>
