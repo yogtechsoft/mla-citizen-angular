@@ -2,12 +2,12 @@
   <div class="auth-brand">
     <div class="seal">जन</div>
     <h1>जनसेवा पोर्टल</h1>
-    <p>आपल्या मतदारसंघाची डिजिटल सेवा</p>
+    <p>{{audience==='citizen'?'नागरिकांसाठी सुरक्षित प्रवेश':'प्रभाग अधिकाऱ्यांसाठी सुरक्षित प्रवेश'}}</p>
   </div>
   <div class="panel auth-panel">
-    <span class="eyebrow">WELCOME BACK</span>
-    <h2>लॉगिन करा</h2>
-    <p class="muted">आपल्या मोबाईल नंबरने पुढे जा.</p>
+    <span class="eyebrow">{{audience==='citizen'?'CITIZEN LOGIN':'WARD LOGIN'}}</span>
+    <h2>{{audience==='citizen'?'नागरिक लॉगिन':'प्रभाग लॉगिन'}}</h2>
+    <p class="muted">नोंदणीकृत मोबाईल नंबरने पुढे जा.</p>
     <form (ngSubmit)="submit()">
       <label>मोबाईल नंबर</label>
       <input name="mobile" [(ngModel)]="mobile" maxlength="10" inputmode="numeric" placeholder="10 अंकी मोबाईल नंबर" required>
@@ -16,6 +16,8 @@
       <p class="error" *ngIf="error">{{error}}</p>
       <button class="primary full" [disabled]="busy">{{busy?'कृपया थांबा...':'लॉगिन करा'}}</button>
     </form>
-    <p class="center muted">नवीन नागरिक? <a routerLink="/register">नोंदणी करा</a></p>
+    <p class="center muted" *ngIf="audience==='citizen'">नवीन नागरिक? <a routerLink="/register">नोंदणी करा</a></p>
+    <p class="center muted" *ngIf="audience==='ward'">हा प्रवेश केवळ अधिकृत प्रभाग अधिकाऱ्यांसाठी आहे.</p>
+    <p class="center muted"><a routerLink="/">मुख्यपृष्ठावर परत जा</a></p>
   </div>
 </section>

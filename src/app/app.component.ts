@@ -11,5 +11,5 @@ export class AppComponent {
  constructor(public auth:AuthService, private router:Router) {
   this.router.events.pipe(filter(e=>e instanceof NavigationEnd)).subscribe(()=>{});
  }
- signOut(){this.auth.logout().subscribe({next:()=>this.router.navigate(['/login']),error:()=>this.router.navigate(['/login'])});}
+ signOut(){this.auth.logout().subscribe({next:()=>this.router.navigate(['/citizen-login']),error:()=>this.router.navigate(['/citizen-login'])});}
 }
